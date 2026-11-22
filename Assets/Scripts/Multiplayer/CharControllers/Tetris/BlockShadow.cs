@@ -16,12 +16,13 @@ public class BlockShadow : MonoBehaviour
         {
             //if (value.y == -Mathf.Infinity) Destroy(this);
             _position = (Vector3)TetrominoManager.tilemap.WorldToCell(value);
-            transform.position = parentBlock.tetromino.GetLowestPositionTetrominoCanMoveTo() + value;
+            Vector2 lowestPos = parentBlock.tetromino.GetLowestPositionTetrominoCanMoveTo();
+            transform.position =(lowestPos.y > -Mathf.Infinity)? lowestPos + value : value;
         }
     }
     private Vector2 _position;
 
-    public void Start()
+    public void OnEnable()
     {
         parentBlock = transform.parent.GetComponent<Block>();
     }

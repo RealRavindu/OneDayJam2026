@@ -48,8 +48,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b49d6b9434d0caf44a634de48efa21dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Block
+  ShowTopMostFoldoutHeaderGroup: 1
   tetromino: {fileID: 0}
-  _position: {x: 0, y: 0}
+  position:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: {x: 0, y: 0}
   LM_Tetromino:
     serializedVersion: 2
     m_Bits: 64

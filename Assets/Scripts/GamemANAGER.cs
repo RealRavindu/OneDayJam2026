@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviour
 
     public void SpawnTetrominoAtTop()
     {
+        Debug.Log("calling to spawn a tetromino");
         TetrominoManager.instance.SpawnRandomTetromino(spawnPosition);
     }
 

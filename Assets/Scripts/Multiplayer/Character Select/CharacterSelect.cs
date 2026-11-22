@@ -3,6 +3,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using TMPro;
 
 public class CharacterSelect : NetworkBehaviour
 {
@@ -13,6 +14,7 @@ public class CharacterSelect : NetworkBehaviour
     private NetworkVariable<bool> p2IsReady = new NetworkVariable<bool>(false);
     [SerializeField] private float countdownTillGameBegins = 5;
     private Coroutine countdownToBeginGameCR;
+    [SerializeField] private TMP_Text countdownText;
     private void Start()
     {
         if (instance != null && instance != this)
@@ -113,7 +115,7 @@ public class CharacterSelect : NetworkBehaviour
         {
             if (countdownToBeginGameCR == null)
             {
-                countdownToBeginGameCR = StartCoroutine(CountdownAndBeginGame());
+                StartCountdownRpc();
             }
         }
         else
@@ -125,15 +127,22 @@ public class CharacterSelect : NetworkBehaviour
             countdownToBeginGameCR = null;
         }
     }
-
+    [Rpc(SendTo.Everyone)]
+    private void StartCountdownRpc()
+    {
+        countdownToBeginGameCR = StartCoroutine(CountdownAndBeginGame());
+    }
     private IEnumerator CountdownAndBeginGame()
     {
         float t = 0;
+        countdownText.gameObject.SetActive(true);
         while (t < countdownTillGameBegins)
         {
+            countdownText.text = "Starting in " + t;
             t += Time.deltaTime;
             yield return null;
         }
+        countdownText.gameObject.SetActive(false);
         NetworkManager.Singleton.SceneManager.LoadScene("NewTetris", UnityEngine.SceneManagement.LoadSceneMode.Single);
     }
 }

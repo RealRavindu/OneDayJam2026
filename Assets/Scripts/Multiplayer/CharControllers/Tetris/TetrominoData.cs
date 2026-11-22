@@ -9,7 +9,7 @@ public class TetrominoData
     public TetrominoShape shape;
     public Vector2[] blockPositions = new Vector2[4];
 }
-/*
+
 public class NetworkableTetrominoData : INetworkSerializable
 {
     public TetrominoShape shape;
@@ -22,4 +22,4 @@ public class NetworkableTetrominoData : INetworkSerializable
         serializer.SerializeValue(ref block3);
         serializer.SerializeValue(ref block4);
     }
-}*/
+}

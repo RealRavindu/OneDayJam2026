@@ -10,18 +10,16 @@ public class Block : NetworkBehaviour
 {
     public Tetromino tetromino;
     public NetworkVariable<Vector2> position = new NetworkVariable<Vector2>(Vector2.zero);
-    private void Start()
-    {
-        position.OnValueChanged += ChangePositionOfBlock;
-    }
     private void ChangePositionOfBlock(Vector2 oldValue, Vector2 value)
     {
-        Debug.Log("Block pos changed");
+        Debug.Log("Block pos changed" + value);
         transform.position = value + (Vector2)transform.parent.position;
     }
     public LayerMask LM_Tetromino;
     public void InstantiateBlock(Vector2 pos, Tetromino parentTetromino)
     {
+        if (!IsServer) return;
+        position.OnValueChanged += ChangePositionOfBlock;
         tetromino = parentTetromino;
         position.Value = pos;
     }

@@ -1,8 +1,11 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.Tilemaps;
-using Unity.Netcode;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using static UnityEditor.PlayerSettings;
 //This class handles spawning tetrominos
 public class TetrominoManager : NetworkBehaviour
 {
@@ -14,10 +17,11 @@ public class TetrominoManager : NetworkBehaviour
     private void Start()
     {
         EventCore.OnClientLoaded += StartAfterSync;
+        EventCore.OnActiveShapeChanged += CompleteActiveShapeChangeTask;
         instance = this;
         tilemap = GameObject.FindAnyObjectByType<Tilemap>();
-        
-        
+
+
     }
     private void StartAfterSync()
     {
@@ -31,26 +35,34 @@ public class TetrominoManager : NetworkBehaviour
         int randomNum = Random.Range(0, 7);
         SpawnTetromino(Tetrominos[randomNum], position);
     }
-    void SpawnTetromino(TetrominoData data, Vector2 pos)
+    public static TaskCompletionSource<bool> hasChangedActiveTetrominoShape;
+    async void SpawnTetromino(TetrominoData data, Vector2 pos)
     {
+        hasChangedActiveTetrominoShape = new TaskCompletionSource<bool>();
+        ActiveTetrominoDataHolder.shape.Value = data.shape;
+
+        await hasChangedActiveTetrominoShape.Task;
+
         GameObject spawnedTetromino = Instantiate(TetrominoPrefab, transform);
         NetworkObject networkObj = spawnedTetromino.GetComponent<NetworkObject>();
         networkObj.SpawnWithOwnership(NetworkManager.LocalClientId);
-        Debug.Log("Instantiating a tetromino, sending data to everyone. This log should appear on the connected client.");
 
-        spawnedTetromino.GetComponent<Tetromino>().InstantiateTetrominoRpc(data);
         Vector3 spawnPos = new Vector2();
         if (data.shape == TetrominoShape.I || data.shape == TetrominoShape.O)
         {
             spawnPos = pos + (Vector2.one * -0.5f);
-        } else
+        }
+        else
         {
             spawnPos = tilemap.WorldToCell(pos);
         }
         spawnedTetromino.transform.position = spawnPos;
 
-        //temporary line for testing, later will handle setting active tetrominos a diff way maybe idk
         GameManager.instance.ActiveTetromino = spawnedTetromino.GetComponent<Tetromino>();
+    }
+    private void CompleteActiveShapeChangeTask()
+    {
+        hasChangedActiveTetrominoShape?.TrySetResult(true);
     }
 }
 

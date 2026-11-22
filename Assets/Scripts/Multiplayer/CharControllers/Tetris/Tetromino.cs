@@ -23,20 +23,25 @@ public class Tetromino : MonoBehaviour
     public Block[] blocksList = new Block[4];
     public LayerMask LM_Tetromino;
     public Dictionary<int, List<Vector2Int>> testSequence;
-    [Rpc(SendTo.Everyone)]
-    public void InstantiateTetrominoRpc(TetrominoData data)
+    private void Start()
     {
-        Debug.Log("shape data: " + data.shape);
-        Debug.Log("data.blockPositions[1]: " + data.blockPositions[1]);
-        shape = data.shape;
-        Debug.Log("shape: " + shape);
+        foreach(TetrominoData dataBlock in TetrominoManager.instance.Tetrominos)
+        {
+            if(dataBlock.shape == ActiveTetrominoDataHolder.shape.Value)
+            {
+                InstantiateTetromino(dataBlock);
+            }
+        }
+    }
+    public void InstantiateTetromino(TetrominoData data)
+    {
+        Debug.Log("//////////////Instantiating a tetromino//////////////////");
+        shape = data.shape; Debug.Log("shape: " + shape);
         testSequence = (shape == TetrominoShape.I) ? SRS.instance.I_TestSequences : SRS.instance.O_TestSequences;
 
-        Debug.Log("testSequence: " + testSequence[0]);
         for (int i = 0; i < 4; i++)
         {
-            Debug.Log("Setting up block positions: " + data.blockPositions[i]);
-            blocksList[i].InstantiateBlock(data.blockPositions[i], this);
+            blocksList[i].InstantiateBlock(data.blockPositions[i], this); Debug.Log("Setting up block positions: " + data.blockPositions[i]);
         }
     }
     public void MoveTetrominoTo(Vector2 position)
