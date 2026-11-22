@@ -1,11 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using static UnityEditor.PlayerSettings;
 //This class handles spawning tetrominos
 public class TetrominoManager : NetworkBehaviour
 {

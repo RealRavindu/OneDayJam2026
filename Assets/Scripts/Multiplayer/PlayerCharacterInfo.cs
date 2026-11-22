@@ -1,6 +1,4 @@
-using Unity.Collections.LowLevel.Unsafe;
 using Unity.Netcode;
-using UnityEngine;
 
 public class PlayerCharacterInfo : NetworkBehaviour
 {

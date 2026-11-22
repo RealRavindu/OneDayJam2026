@@ -1,8 +1,5 @@
-using JetBrains.Annotations;
-using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
 //This class positions itself on instantiation
 //This class checks for collisions in orthogonal directions
 //This class moves in orthogonal directions

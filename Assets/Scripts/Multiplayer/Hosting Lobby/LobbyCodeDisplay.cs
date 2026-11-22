@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using Unity.Netcode;
-using System.Linq;
 using System.Collections;
 
 //HOSTING LOBBY SCRIPT

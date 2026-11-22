@@ -1,6 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using Unity.Netcode;
 //This class contains data on the 7 different tetrominos i.e. where each block in a tetromino is placed.
 [System.Serializable]
