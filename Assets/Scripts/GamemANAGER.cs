@@ -8,7 +8,6 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public Tetromino ActiveTetromino;
-    [SerializeField] Vector2 spawnPosition;
     public float GStepTime;
     public float boostValue;
     private float currentTime;
@@ -53,7 +52,7 @@ public class GameManager : MonoBehaviour
     public void SpawnTetrominoAtTop()
     {
         Debug.Log("calling to spawn a tetromino");
-        TetrominoManager.instance.SpawnRandomTetromino(spawnPosition);
+        TetrominoManager.instance.SpawnRandomTetromino();
     }
 
     private void JoeDied()

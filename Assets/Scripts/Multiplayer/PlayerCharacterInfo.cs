@@ -23,8 +23,10 @@ public class PlayerCharacterInfo : NetworkBehaviour
         if (RaccoonPlayer.Value == _player)
         {
             RaccoonPlayer.Value = player.none;
+            EventCore.OnRaccoonSelectionMade.Invoke(false);
         }
         TetrisPlayer.Value = _player;
+        EventCore.OnTetrisSelectionMade.Invoke(true);
     }
     [Rpc(SendTo.Server)]
     public void SelectRaccoonForPlayerServerRpc(player _player)
@@ -32,8 +34,10 @@ public class PlayerCharacterInfo : NetworkBehaviour
         if (TetrisPlayer.Value == _player)
         {
             TetrisPlayer.Value = player.none;
+            EventCore.OnTetrisSelectionMade.Invoke(false);
         }
         RaccoonPlayer.Value = _player;
+        EventCore.OnRaccoonSelectionMade.Invoke(true);
     }
     [Rpc(SendTo.Server)]
     public void UnselectForPlayerServerRpc(player _player)
