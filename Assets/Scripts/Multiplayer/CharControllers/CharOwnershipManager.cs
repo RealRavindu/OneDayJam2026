@@ -4,11 +4,15 @@ using UnityEngine;
 public class CharOwnershipManager : MonoBehaviour
 {
     public NetworkObject Raccoon, TetrisController, TetrisManager;
-    private void Start()
+    private void OnEnable()
     {
         EventCore.OnClientLoaded += StartAfterSync;
     }
-    
+    private void OnDisable()
+    {
+        EventCore.OnClientLoaded -= StartAfterSync;
+    }
+
     private void StartAfterSync()
     {
         Debug.Log("Starting after syncing; [CharOwnerShipManager]");

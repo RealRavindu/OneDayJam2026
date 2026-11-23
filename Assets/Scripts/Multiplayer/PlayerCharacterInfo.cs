@@ -66,6 +66,11 @@ public class PlayerCharacterInfo : NetworkBehaviour
     {
         raccoon, tetris, none
     }
+    public void ResetPlayerSelections()
+    {
+        TetrisPlayer.Value = player.none;
+        RaccoonPlayer.Value = player.none;
+    }
 }
 
 

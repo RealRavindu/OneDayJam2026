@@ -15,9 +15,9 @@ public class Block : NetworkBehaviour
     public LayerMask LM_Tetromino;
     public void InstantiateBlock(Vector2 pos, Tetromino parentTetromino)
     {
-        if (!IsServer) return;
         position.OnValueChanged += ChangePositionOfBlock;
         tetromino = parentTetromino;
+        //if (!IsServer) return;
         position.Value = pos;
     }
 }

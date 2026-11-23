@@ -6,6 +6,7 @@ public class JoeController : NetworkBehaviour
 
     private int health;
     public int maxHealth;
+    private bool isDead = false;
     private Rigidbody2D rb;
     private Vector2 playerInput;
 
@@ -61,7 +62,7 @@ public class JoeController : NetworkBehaviour
     private float invulnTime;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnEnable()
     {
         rb = GetComponent<Rigidbody2D>();
 
@@ -73,12 +74,18 @@ public class JoeController : NetworkBehaviour
 
         facingDirection = 1;
 
+        EventCore.OnJoeDeath += MakeJoeDie;
+
+    }
+    private void OnDisable()
+    {
+        EventCore.OnJoeDeath -= MakeJoeDie;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!IsOwner) return;
+        if (!IsOwner || isDead) return;
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D))
         {
             if (Input.GetKey(KeyCode.A) && Input.GetKey(KeyCode.D))
@@ -351,6 +358,7 @@ public class JoeController : NetworkBehaviour
             if (health == 0)
             {
                 Debug.Log("Ya ded");
+                EventCore.OnJoeDeath.Invoke();
             }
         }
     }
@@ -372,5 +380,9 @@ public class JoeController : NetworkBehaviour
         }
     }
 
+    private void MakeJoeDie()
+    {
+        isDead = true;
+    }
     
 }

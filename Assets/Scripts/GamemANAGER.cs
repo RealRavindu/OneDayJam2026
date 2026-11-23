@@ -1,4 +1,7 @@
+using System.Collections;
+using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 //This class keeps track of ticks (G steps).
 //This class steps active Tetrominos down.
 public class GameManager : MonoBehaviour
@@ -10,9 +13,14 @@ public class GameManager : MonoBehaviour
     public float boostValue;
     private float currentTime;
 
-    private void Start()
+    private void OnEnable()
     {
         instance = this;
+        EventCore.OnJoeDeath += JoeDied;
+    }
+    private void OnDisable()
+    {
+        EventCore.OnJoeDeath -= JoeDied;
     }
     private void Update()
     {
@@ -46,6 +54,16 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("calling to spawn a tetromino");
         TetrominoManager.instance.SpawnRandomTetromino(spawnPosition);
+    }
+
+    private void JoeDied()
+    {
+        StartCoroutine(HandleJoeDying());
+    }
+    private IEnumerator HandleJoeDying()
+    {
+        yield return new WaitForSeconds(3);
+        NetworkManager.Singleton.SceneManager.LoadScene("CharacterSelect", LoadSceneMode.Single);
     }
 
 }

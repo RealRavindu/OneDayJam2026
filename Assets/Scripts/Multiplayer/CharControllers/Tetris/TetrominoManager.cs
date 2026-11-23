@@ -11,14 +11,17 @@ public class TetrominoManager : NetworkBehaviour
     public GameObject TetrominoPrefab;
     public static Tilemap tilemap;
     [SerializeField] private Vector2 spawnPointOffsetFromTop;
-    private void Start()
+    private void OnEnable()
     {
         EventCore.OnClientLoaded += StartAfterSync;
         EventCore.OnActiveShapeChanged += CompleteActiveShapeChangeTask;
         instance = this;
         tilemap = GameObject.FindAnyObjectByType<Tilemap>();
-
-
+    }
+    private void OnDisable()
+    {
+        EventCore.OnClientLoaded -= StartAfterSync;
+        EventCore.OnActiveShapeChanged -= CompleteActiveShapeChangeTask;
     }
     private void StartAfterSync()
     {

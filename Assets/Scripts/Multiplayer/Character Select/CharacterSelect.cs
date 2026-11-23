@@ -62,7 +62,10 @@ public class CharacterSelect : NetworkBehaviour
             }
         };
     }
-
+    private void OnEnable()
+    {
+        PlayerCharacterInfo.instance.ResetPlayerSelections();
+    }
     [Rpc(SendTo.Server)]
     public void ChangeReadyStateServerRpc(RpcParams rpcParams = default)
     {
