@@ -6,7 +6,7 @@ using UnityEngine;
 public class Block : NetworkBehaviour
 {
     public Tetromino tetromino;
-    public NetworkVariable<Vector2> position = new NetworkVariable<Vector2>(Vector2.zero);
+    public NetworkVariable<Vector2> position = new NetworkVariable<Vector2>(Vector2.zero, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
     private void ChangePositionOfBlock(Vector2 oldValue, Vector2 value)
     {
         Debug.Log("Block pos changed" + value);

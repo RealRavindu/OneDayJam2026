@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using static PlayerCharacterInfo;
 
 public class SelectionSignifier : MonoBehaviour
 {
@@ -8,17 +9,22 @@ public class SelectionSignifier : MonoBehaviour
 
     private void OnEnable()
     {
-        EventCore.OnTetrisSelectionMade.AddListener(SelectTetris);
-        EventCore.OnRaccoonSelectionMade.AddListener(SelectRaccoon);
+        PlayerCharacterInfo.instance.TetrisPlayer.OnValueChanged += SelectTetris;
+        PlayerCharacterInfo.instance.RaccoonPlayer.OnValueChanged += SelectRaccoon;
     }
-    private void SelectTetris(bool isSelected)
+    private void OnDisable()
     {
-        if (isSelected) tetrisImage.color = selectedTetrisBGColor;
+        PlayerCharacterInfo.instance.TetrisPlayer.OnValueChanged -= SelectTetris;
+        PlayerCharacterInfo.instance.RaccoonPlayer.OnValueChanged -= SelectRaccoon;
+    }
+    private void SelectTetris(player player, player player2)
+    {
+        if (player2 != player.none) tetrisImage.color = selectedTetrisBGColor;
         else tetrisImage.color = normalTetrisBGColor;
     }
-    private void SelectRaccoon(bool isSelected)
+    private void SelectRaccoon(player player, player player2)
     {
-        if (isSelected) raccoonImage.color = selectedRaccoonBGColor;
+        if (player2 != player.none) raccoonImage.color = selectedRaccoonBGColor;
         else raccoonImage.color = normalRaccoonBGColor;
 
     }

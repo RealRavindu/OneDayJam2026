@@ -22,7 +22,8 @@ public class Tetromino : MonoBehaviour
     public Dictionary<int, List<Vector2Int>> testSequence;
     private void Start()
     {
-        foreach(TetrominoData dataBlock in TetrominoManager.instance.Tetrominos)
+        GameManager.instance.ActiveTetromino = this;
+        foreach (TetrominoData dataBlock in TetrominoManager.instance.Tetrominos)
         {
             if(dataBlock.shape == ActiveTetrominoDataHolder.shape.Value)
             {

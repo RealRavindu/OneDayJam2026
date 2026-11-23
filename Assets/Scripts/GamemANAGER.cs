@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -52,7 +53,7 @@ public class GameManager : MonoBehaviour
     public void SpawnTetrominoAtTop()
     {
         Debug.Log("calling to spawn a tetromino");
-        TetrominoManager.instance.SpawnRandomTetromino();
+        TetrominoManager.instance.SpawnRandomTetrominoRpc();
     }
 
     private void JoeDied()
@@ -61,8 +62,20 @@ public class GameManager : MonoBehaviour
     }
     private IEnumerator HandleJoeDying()
     {
+        
         yield return new WaitForSeconds(3);
+        DespawnAllNetworkSpawnedObjects();
         NetworkManager.Singleton.SceneManager.LoadScene("CharacterSelect", LoadSceneMode.Single);
+    }
+    private void DespawnAllNetworkSpawnedObjects()
+    {
+        if (!NetworkManager.Singleton.IsServer) return;
+        var spawnedObjects = NetworkManager.Singleton.SpawnManager.SpawnedObjectsList.ToList();
+        foreach(var obj in spawnedObjects)
+        {
+            if (obj.CompareTag("dontDestroy")) continue;
+            obj.Despawn(true);
+        }
     }
 
 }

@@ -26,12 +26,12 @@ public class TetrominoManager : NetworkBehaviour
     private void StartAfterSync()
     {
         Debug.Log("Starting after syncing; [tetromino manager script]");
-        SpawnRandomTetromino();
+        SpawnRandomTetrominoRpc();
     }
-
-    public void SpawnRandomTetromino()
+    [Rpc(SendTo.Server)]
+    public void SpawnRandomTetrominoRpc()
     {
-        if (!IsServer) return;
+        if (!IsOwner) return;
         int randomNum = Random.Range(0, 7);
         Vector2 spawnPos = (Vector2)Camera.main.ViewportToWorldPoint(Vector2.up) - spawnPointOffsetFromTop;
         SpawnTetromino(Tetrominos[randomNum], spawnPos);
@@ -59,7 +59,6 @@ public class TetrominoManager : NetworkBehaviour
         }
         spawnedTetromino.transform.position = spawnPos;
 
-        GameManager.instance.ActiveTetromino = spawnedTetromino.GetComponent<Tetromino>();
     }
     private void CompleteActiveShapeChangeTask()
     {

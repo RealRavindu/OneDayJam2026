@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 1221417964}
   m_Layer: 0
   m_Name: RelayConnector
-  m_TagString: Untagged
+  m_TagString: dontDestroy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -177,7 +177,7 @@ GameObject:
   - component: {fileID: 1675512313}
   m_Layer: 0
   m_Name: NetworkManager
-  m_TagString: Untagged
+  m_TagString: dontDestroy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -420,7 +420,7 @@ GameObject:
   - component: {fileID: 1821968927}
   m_Layer: 0
   m_Name: PlayerCharacterInfo
-  m_TagString: Untagged
+  m_TagString: dontDestroy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
