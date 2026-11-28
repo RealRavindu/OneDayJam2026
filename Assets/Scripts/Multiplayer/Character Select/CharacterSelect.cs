@@ -99,7 +99,8 @@ public class CharacterSelect : NetworkBehaviour
         {
             if (countdownToBeginGameCR != null)
             {
-                StopCoroutine(CountdownAndBeginGame());
+                StopCoroutine(countdownToBeginGameCR);
+                countdownText.gameObject.SetActive(false);
             }
             countdownToBeginGameCR = null;
         }
