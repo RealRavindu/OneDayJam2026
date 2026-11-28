@@ -31,7 +31,6 @@ public class TetrominoManager : NetworkBehaviour
     [Rpc(SendTo.Server)]
     public void SpawnRandomTetrominoRpc()
     {
-        if (!IsOwner) return;
         int randomNum = Random.Range(0, 7);
         Vector2 spawnPos = (Vector2)Camera.main.ViewportToWorldPoint(Vector2.up) - spawnPointOffsetFromTop;
         SpawnTetromino(Tetrominos[randomNum], spawnPos);

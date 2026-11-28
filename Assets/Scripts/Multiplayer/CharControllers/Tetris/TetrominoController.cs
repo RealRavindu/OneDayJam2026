@@ -51,7 +51,7 @@ public class TetrominoController : NetworkBehaviour
             time = 0;
             if (activeTetromino.CanTetrominoMoveTo(position))
             {
-                activeTetromino.MoveTetrominoTo(position);
+                activeTetromino.MoveTetrominoToRpc(position);
                 hasAlreadyMoved = true;
             }
 
@@ -61,7 +61,7 @@ public class TetrominoController : NetworkBehaviour
         {
             if (activeTetromino.CanTetrominoMoveTo(position))
             {
-                activeTetromino.MoveTetrominoTo(position);
+                activeTetromino.MoveTetrominoToRpc(position);
             }
 
             time -= bufferTime;
@@ -84,7 +84,7 @@ public class TetrominoController : NetworkBehaviour
             if (activeTetromino.CanTetrominoRotateTo(positionsToRotateTo, offset))
             {
                 activeTetromino.RotateTetromino(rotationMatrix);
-                activeTetromino.MoveTetrominoTo(offset + (Vector2)activeTetromino.transform.position);
+                activeTetromino.MoveTetrominoToRpc(offset + (Vector2)activeTetromino.transform.position);
                 break;
             }
 

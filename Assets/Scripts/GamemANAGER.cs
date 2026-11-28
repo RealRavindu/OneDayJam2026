@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
         { 
             if(ActiveTetromino.CanTetrominoMoveTo(ActiveTetromino.transform.position + Vector3.down))
             {
-                ActiveTetromino.MoveTetrominoTo(ActiveTetromino.transform.position + Vector3.down);
+                ActiveTetromino.MoveTetrominoToRpc(ActiveTetromino.transform.position + Vector3.down);
             } else
             {
                 SpawnTetrominoAtTop();

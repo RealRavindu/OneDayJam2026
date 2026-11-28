@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Netcode;
 using UnityEngine;
 //This class is an interface to move the Tetromino down
 //This class builds the tetromino based on the tetrominodata
-public class Tetromino : MonoBehaviour
+public class Tetromino : NetworkBehaviour
 {
     public TetrominoShape shape;
     public int rotationIndex
@@ -41,12 +42,19 @@ public class Tetromino : MonoBehaviour
         {
             blocksList[i].InstantiateBlock(data.blockPositions[i], this); Debug.Log("Setting up block positions: " + data.blockPositions[i]);
         }
+        SetOwnershipRpc();
     }
-    public void MoveTetrominoTo(Vector2 position)
+    [Rpc(SendTo.Server)]
+    private void SetOwnershipRpc()
     {
-
+        NetworkObject.ChangeOwnership(
+            PlayerCharacterInfo.instance.RaccoonPlayer.Value == PlayerCharacterInfo.player.player1? 
+            NetworkManager.Singleton.ConnectedClientsIds[0] : NetworkManager.Singleton.ConnectedClientsIds[1]);
+    }
+    [Rpc(SendTo.Server)]
+    public void MoveTetrominoToRpc(Vector2 position)
+    {
         transform.position = position;
-
     }
 
     public bool CanTetrominoMoveTo(Vector2 position)
@@ -65,12 +73,18 @@ public class Tetromino : MonoBehaviour
     }
     public void RotateTetromino(Vector2 rotationMatrix)
     {
+        ChangeBlockPositionRpc(rotationMatrix);
+        rotationIndex++;
+    }
+    [Rpc(SendTo.Server)]
+    private void ChangeBlockPositionRpc(Vector2 _rotationMatrix)
+    {
+        Debug.Log("Changing block position RPC");
         for (int i = 0; i < 4; i++)
         {
             Vector2 currentPos = blocksList[i].position.Value;
-            blocksList[i].position.Value = new Vector2(currentPos.y, currentPos.x) * rotationMatrix;
+            blocksList[i].position.Value = new Vector2(currentPos.y, currentPos.x) * _rotationMatrix;
         }
-        rotationIndex++;
     }
 
     public bool CanTetrominoRotateTo(Vector2[] positionList, Vector2 offset)
@@ -89,7 +103,7 @@ public class Tetromino : MonoBehaviour
 
     public void SlamTetromino()
     {
-        MoveTetrominoTo(GetLowestPositionTetrominoCanMoveTo());
+        MoveTetrominoToRpc(GetLowestPositionTetrominoCanMoveTo());
         GameManager.instance.Tick(); //force a tick after slamming
     }
 
@@ -142,5 +156,6 @@ public class Tetromino : MonoBehaviour
         */
         return new Vector2(transform.position.x, transform.position.y - blockTransform.position.y + highestY);
     }
+    
 
 }
