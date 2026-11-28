@@ -7,7 +7,6 @@ using TMPro;
 public class CharacterSelect : NetworkBehaviour
 {
     public static CharacterSelect instance;
-    [SerializeField] Button RaccoonBtn, TetrisBtn;
     [SerializeField] private Cursor p1Cursor, p2Cursor;
     private NetworkVariable<bool> p1IsReady = new NetworkVariable<bool>(false);
     private NetworkVariable<bool> p2IsReady = new NetworkVariable<bool>(false);
@@ -32,34 +31,10 @@ public class CharacterSelect : NetworkBehaviour
         p1IsReady.OnValueChanged += (previousValue, newValue) =>
         {
             ReadyCheck();
-
-            if (newValue) //readied up
-            {
-                //visual update yet to be implemented. Need to signify readying up.
-                //Thinking of selecting the button under whatever selection to show readied state.
-                //check which button player has selected and select that button.
-                if (PlayerCharacterInfo.instance.TetrisPlayer.Value == PlayerCharacterInfo.player.player1)
-                {
-                    TetrisBtn.Select();
-                }else
-                {
-                    RaccoonBtn.Select();
-                }
-            } else
-            {
-
-            }
         };
         p2IsReady.OnValueChanged += (previousValue, newValue) =>
         {
             ReadyCheck();
-
-            if (newValue) //readied up
-            {
-                //visual update yet to be implemented. Need to signify readying up.
-                //Thinking of selecting the button under whatever selection to show readied state.
-                //check which button player has selected and select that button.
-            }
         };
     }
     private void OnEnable()
@@ -140,7 +115,7 @@ public class CharacterSelect : NetworkBehaviour
         countdownText.gameObject.SetActive(true);
         while (t < countdownTillGameBegins)
         {
-            countdownText.text = "Starting in " + t;
+            countdownText.text = "Starting in " + (int)(countdownTillGameBegins - t);
             t += Time.deltaTime;
             yield return null;
         }
