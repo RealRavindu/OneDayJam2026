@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Unity.Netcode;
 using UnityEngine;
-//This class is an interface to move the Tetromino down
-//This class builds the tetromino based on the tetrominodata
 public class Tetromino : NetworkBehaviour
 {
     public TetrominoShape shape;
@@ -32,24 +31,33 @@ public class Tetromino : NetworkBehaviour
             }
         }
     }
-    public void InstantiateTetromino(TetrominoData data)
+    TaskCompletionSource<bool> didClientSpawnTetromino;
+    async void InstantiateTetromino(TetrominoData data)
     {
         Debug.Log("//////////////Instantiating a tetromino//////////////////");
+        didClientSpawnTetromino = new TaskCompletionSource<bool>(false);
         shape = data.shape; Debug.Log("shape: " + shape);
         testSequence = (shape == TetrominoShape.I) ? SRS.instance.I_TestSequences : SRS.instance.O_TestSequences;
-
+        if (!IsServer) HandleClientSpawnedTetrominoRpc();
+        await didClientSpawnTetromino.Task;
         for (int i = 0; i < 4; i++)
         {
             blocksList[i].InstantiateBlock(data.blockPositions[i], this); Debug.Log("Setting up block positions: " + data.blockPositions[i]);
         }
         SetOwnershipRpc();
     }
+    [Rpc(SendTo.Everyone)]
+    private void HandleClientSpawnedTetrominoRpc()
+    {
+        didClientSpawnTetromino.TrySetResult(true);
+    }
     [Rpc(SendTo.Server)]
     private void SetOwnershipRpc()
     {
-        NetworkObject.ChangeOwnership(
+        GetComponent<NetworkObject>().ChangeOwnership(
             PlayerCharacterInfo.instance.RaccoonPlayer.Value == PlayerCharacterInfo.player.player1? 
-            NetworkManager.Singleton.ConnectedClientsIds[0] : NetworkManager.Singleton.ConnectedClientsIds[1]);
+            NetworkManager.Singleton.ConnectedClientsIds[0] : NetworkManager.Singleton.ConnectedClientsIds[1]
+            );
     }
     [Rpc(SendTo.Server)]
     public void MoveTetrominoToRpc(Vector2 position)

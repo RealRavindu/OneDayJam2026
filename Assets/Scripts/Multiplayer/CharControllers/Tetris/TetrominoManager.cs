@@ -64,8 +64,6 @@ public class TetrominoManager : NetworkBehaviour
         hasChangedActiveTetrominoShape?.TrySetResult(true);
     }
 }
-
-
 public enum TetrominoShape //names of the 7 tetromino shapes
 {
     I, O, L, J, T, Z, S

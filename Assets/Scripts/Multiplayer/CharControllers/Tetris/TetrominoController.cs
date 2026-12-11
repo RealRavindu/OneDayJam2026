@@ -1,7 +1,5 @@
 using UnityEngine;
 using Unity.Netcode;
-//This class moves Tetrominos left and right
-//This class rotates Tetrominos
 public class TetrominoController : NetworkBehaviour
 {
     Tetromino activeTetromino => GameManager.instance.ActiveTetromino;

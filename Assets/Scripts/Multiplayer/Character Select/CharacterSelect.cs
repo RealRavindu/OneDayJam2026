@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 
 public class CharacterSelect : NetworkBehaviour
 {
@@ -13,6 +14,7 @@ public class CharacterSelect : NetworkBehaviour
     [SerializeField] private float countdownTillGameBegins = 5;
     private Coroutine countdownToBeginGameCR;
     [SerializeField] private TMP_Text countdownText;
+    [SerializeField] GameObject raccoonReadySignifier, tetrisReadySignifier;
     private void Start()
     {
         if (instance != null && instance != this)
@@ -61,16 +63,17 @@ public class CharacterSelect : NetworkBehaviour
         {
             Debug.Log("Player has not made a selection yet");
             return;
-
         }
 
         if (_player == PlayerCharacterInfo.player.player1)
         {
             p1IsReady.Value = !p1IsReady.Value;
+            ShowReadySignifierRpc(_player, p1IsReady.Value);
         }
         else
         {
             p2IsReady.Value = !p2IsReady.Value;
+            ShowReadySignifierRpc(_player, p2IsReady.Value);
         }
     }
 
@@ -122,5 +125,17 @@ public class CharacterSelect : NetworkBehaviour
         }
         countdownText.gameObject.SetActive(false);
         NetworkManager.Singleton.SceneManager.LoadScene("NewTetris", UnityEngine.SceneManagement.LoadSceneMode.Single);
+    }
+    [Rpc(SendTo.Everyone)]
+    private void ShowReadySignifierRpc(PlayerCharacterInfo.player _player, bool isReady)
+    {
+        if (PlayerCharacterInfo.instance.WhoDidPlayerSelect(_player) == PlayerCharacterInfo.character.tetris)
+        {
+            tetrisReadySignifier.SetActive(isReady);
+        }
+        else
+        {
+            raccoonReadySignifier.SetActive(isReady);
+        }
     }
 }
