@@ -16,14 +16,15 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         instance = this;
-        EventCore.OnJoeDeath += JoeDied;
+        EventCore.OnJoeDeath += HandleJoeDeath;
     }
     private void OnDisable()
     {
-        EventCore.OnJoeDeath -= JoeDied;
+        EventCore.OnJoeDeath -= HandleJoeDeath;
     }
     private void Update()
     {
+        if (!NetworkManager.Singleton.IsServer) return;
         currentTime += Time.deltaTime;
         if( currentTime > GStepTime)
         {
@@ -49,18 +50,16 @@ public class GameManager : MonoBehaviour
              
         }
     }
-
     public void SpawnTetrominoAtTop()
     {
         Debug.Log("calling to spawn a tetromino");
         TetrominoManager.instance.SpawnRandomTetrominoRpc();
     }
-
-    private void JoeDied()
+    private void HandleJoeDeath()
     {
-        StartCoroutine(HandleJoeDying());
+        StartCoroutine(JoeDyingRoutine());
     }
-    private IEnumerator HandleJoeDying()
+    private IEnumerator JoeDyingRoutine()
     {
         
         yield return new WaitForSeconds(3);

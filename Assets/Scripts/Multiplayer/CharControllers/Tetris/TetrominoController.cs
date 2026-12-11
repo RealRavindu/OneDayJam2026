@@ -81,7 +81,7 @@ public class TetrominoController : NetworkBehaviour
         {
             if (activeTetromino.CanTetrominoRotateTo(positionsToRotateTo, offset))
             {
-                activeTetromino.RotateTetromino(rotationMatrix);
+                activeTetromino.RotateTetrominoRpc(rotationMatrix);
                 activeTetromino.MoveTetrominoToRpc(offset + (Vector2)activeTetromino.transform.position);
                 break;
             }

@@ -44,7 +44,7 @@ public class Tetromino : NetworkBehaviour
         {
             blocksList[i].InstantiateBlock(data.blockPositions[i], this); Debug.Log("Setting up block positions: " + data.blockPositions[i]);
         }
-        SetOwnershipRpc();
+        //SetOwnershipRpc();
     }
     [Rpc(SendTo.Everyone)]
     private void HandleClientSpawnedTetrominoRpc()
@@ -79,13 +79,16 @@ public class Tetromino : NetworkBehaviour
 
         return canMove;
     }
-    public void RotateTetromino(Vector2 rotationMatrix)
+    [Rpc(SendTo.Everyone)]
+    public void RotateTetrominoRpc(Vector2 rotationMatrix)
     {
-        ChangeBlockPositionRpc(rotationMatrix);
         rotationIndex++;
+        if (!IsServer) return;
+        ChangeBlockPosition(rotationMatrix);
+        
     }
-    [Rpc(SendTo.Server)]
-    private void ChangeBlockPositionRpc(Vector2 _rotationMatrix)
+
+    private void ChangeBlockPosition(Vector2 _rotationMatrix)
     {
         Debug.Log("Changing block position RPC");
         for (int i = 0; i < 4; i++)
@@ -127,41 +130,24 @@ public class Tetromino : NetworkBehaviour
     //for shadow and slam calculator
     public Vector2 GetLowestPositionTetrominoCanMoveTo()
     {
-        //Debug.Log("\n");
         float highestY = -Mathf.Infinity;
         int lowestBlockNum = 0;
         for (int i = 0; i < 4; i++)
         {
-            RaycastHit2D hit = Physics2D.Raycast(blocksList[i].transform.position + Vector3.down, Vector2.down, 40, LM_Tetromino);
-            float hitY = Mathf.Round(hit.point.y + 0.5f);
-            //Debug.Log($"{blocksList[i].name} with position.y {blocksList[i].position.y} has detected {hit.collider.name} at point {hit.point.y} rounded up to {hitY}");
-            if (!blocksList.Contains<Block>(hit.collider.GetComponent<Block>()))
+            RaycastHit2D hit = Physics2D.Raycast(blocksList[i].transform.position + Vector3.down, Vector2.down, 200, LM_Tetromino);
+            if (!hit) return Vector2.zero;
+            float hitY = hit.point.y + transform.localScale.y/2;
+            if (!blocksList.Contains(hit.collider.GetComponent<Block>()))
             {
                 if (hitY >= highestY)
                 {
-                    //FOR FUTURE DEBUGGING TRY TO USE DISTANCE INSTEAD OF HIGHEST Y TO RESOLVE
-                    //Debug.Log("higher than or equal Y detected");
                     highestY = hitY;
                     lowestBlockNum = i;
-                    //Debug.Log($"y of block being currently checked {blocksList[i].position.y} y of lowest block {blocksList[lowestBlockNum].position.y}");
-                    /*if (blocksList[i].position.y < blocksList[lowestBlockNum].position.y)
-                    {
-                        Debug.Log("block with lower position detected!");
-                        lowestBlockNum = i;
-                    }*/
                 }
             }
-
-
         }
         Transform blockTransform = blocksList[lowestBlockNum].transform;
-
-        /*
-        Debug.Log("Selected highest Y: " + highestY);
-        Debug.Log("Selected block: " + blocksList[lowestBlockNum].name);
-        Debug.Log($"(transform.postion.y) {transform.position.y} - (block.position.y) {blockTransform.position.y}" +
-            $" + (highestY) {highestY} + (blocklocalScale/2) {blockTransform.localScale.y/2} = (final vector){new Vector2(transform.position.x, transform.position.y - blockTransform.position.y + highestY + (blockTransform.localScale.y / 2))}");
-        */
+        Debug.Log("lowest position: " + (transform.position.y - blockTransform.position.y + highestY));
         return new Vector2(transform.position.x, transform.position.y - blockTransform.position.y + highestY);
     }
     

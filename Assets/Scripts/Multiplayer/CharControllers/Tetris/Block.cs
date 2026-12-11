@@ -1,11 +1,12 @@
 using Unity.Netcode;
 using UnityEngine;
-public class Block : NetworkBehaviour
+public class Block : MonoBehaviour
 {
     public Tetromino tetromino;
-    public NetworkVariable<Vector2> position = new NetworkVariable<Vector2>(Vector2.zero, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
+    public NetworkVariable<Vector2> position = new NetworkVariable<Vector2>(Vector2.zero, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    
     private Vector2 _position;
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Everyone)]
     private void ChangePositionOfBlockRpc(Vector2 oldValue, Vector2 value)
     {
         Debug.Log("Block pos changed" + value);
@@ -18,6 +19,5 @@ public class Block : NetworkBehaviour
         transform.position = pos + (Vector2)transform.parent.position;
         position.OnValueChanged += ChangePositionOfBlockRpc;
         tetromino = parentTetromino;
-        //if (!IsServer) return;
     }
 }
