@@ -36,11 +36,7 @@ public class TetrominoController : NetworkBehaviour
         {
             activeTetromino.SlamTetromino();
         }
-
-
     }
-
-
     void MoveKeyPressed(Vector2 direction, float bufferTime)
     {
         Vector2 position = direction + (Vector2)activeTetromino.transform.position;
@@ -65,17 +61,15 @@ public class TetrominoController : NetworkBehaviour
             time -= bufferTime;
         }
     }
-
     void TryRotateTetromino(Vector2 rotationMatrix)
     {
         //get all positions to rotate tetromino's blocks to
         Vector2[] positionsToRotateTo = new Vector2[4];
         for (int i = 0; i < 4; i++)
         {
-            Vector2 currentPos = activeTetromino.blocksList[i].position.Value;
+            Vector2 currentPos = activeTetromino.blocksList[i].position;
             positionsToRotateTo[i] = new Vector2(currentPos.y, currentPos.x) * rotationMatrix;
         }
-
         //try rotating tetromino to all offsets
         foreach (Vector2 offset in activeTetromino.testSequence[activeTetromino.rotationIndex])
         {
@@ -85,7 +79,6 @@ public class TetrominoController : NetworkBehaviour
                 activeTetromino.MoveTetrominoToRpc(offset + (Vector2)activeTetromino.transform.position);
                 break;
             }
-
         }
     }
 }

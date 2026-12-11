@@ -6,6 +6,7 @@ using UnityEngine;
 public class Tetromino : NetworkBehaviour
 {
     public TetrominoShape shape;
+    [SerializeField] private BlockShadow blockshadow;
     public int rotationIndex
     {
         get { return _rotationIndex; }
@@ -42,7 +43,8 @@ public class Tetromino : NetworkBehaviour
         await didClientSpawnTetromino.Task;
         for (int i = 0; i < 4; i++)
         {
-            blocksList[i].InstantiateBlock(data.blockPositions[i], this); Debug.Log("Setting up block positions: " + data.blockPositions[i]);
+            blocksList[i].InstantiateBlock(data.blockPositions[i]); Debug.Log("Setting up block positions: " + data.blockPositions[i]);
+            blockshadow.InstantiateShadows(data);
         }
         //SetOwnershipRpc();
     }
@@ -70,7 +72,7 @@ public class Tetromino : NetworkBehaviour
         bool canMove = true;
         foreach (Block block in blocksList)
         {
-            if (IsThereColliderAtPosition(position + block.position.Value))
+            if (IsThereColliderAtPosition(position + block.position))
             {
                 canMove = false;
                 break;
@@ -83,21 +85,19 @@ public class Tetromino : NetworkBehaviour
     public void RotateTetrominoRpc(Vector2 rotationMatrix)
     {
         rotationIndex++;
-        if (!IsServer) return;
         ChangeBlockPosition(rotationMatrix);
-        
+        blockshadow.UpdateShadowRotations(blocksList);
     }
-
     private void ChangeBlockPosition(Vector2 _rotationMatrix)
     {
         Debug.Log("Changing block position RPC");
         for (int i = 0; i < 4; i++)
         {
-            Vector2 currentPos = blocksList[i].position.Value;
-            blocksList[i].position.Value = new Vector2(currentPos.y, currentPos.x) * _rotationMatrix;
+            Vector2 currentPos = blocksList[i].position;
+            blocksList[i].position = new Vector2(currentPos.y, currentPos.x) * _rotationMatrix;
+            Debug.Log("block rotated to: " + blocksList[i].position);
         }
     }
-
     public bool CanTetrominoRotateTo(Vector2[] positionList, Vector2 offset)
     {
         bool canMove = true;
@@ -114,6 +114,7 @@ public class Tetromino : NetworkBehaviour
 
     public void SlamTetromino()
     {
+        Debug.Log($"slamming {GetLowestPositionTetrominoCanMoveTo()}");
         MoveTetrominoToRpc(GetLowestPositionTetrominoCanMoveTo());
         GameManager.instance.Tick(); //force a tick after slamming
     }
@@ -147,9 +148,6 @@ public class Tetromino : NetworkBehaviour
             }
         }
         Transform blockTransform = blocksList[lowestBlockNum].transform;
-        Debug.Log("lowest position: " + (transform.position.y - blockTransform.position.y + highestY));
         return new Vector2(transform.position.x, transform.position.y - blockTransform.position.y + highestY);
     }
-    
-
 }

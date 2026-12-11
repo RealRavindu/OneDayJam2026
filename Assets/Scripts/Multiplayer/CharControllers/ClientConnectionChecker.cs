@@ -5,7 +5,7 @@ using System.Collections;
 public class ClientConnectionChecker : NetworkBehaviour
 {
     //This class handles syncing the client and the host.
-    private void Start()
+    private void OnEnable()
     {
         Debug.Log($"I am Host: {IsHost}");
         if (IsHost) return;
@@ -22,7 +22,7 @@ public class ClientConnectionChecker : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void HandleClientLoadedRpc()
     {
-        Debug.Log("EVENT");
+       Debug.Log("EVENT");
        EventCore.OnClientLoaded?.Invoke();
     }
 }
