@@ -6,6 +6,7 @@ public class SelectionSignifier : MonoBehaviour
 {
     [SerializeField] Color normalRaccoonBGColor, selectedRaccoonBGColor, normalTetrisBGColor, selectedTetrisBGColor;
     [SerializeField] Image raccoonImage, tetrisImage;
+    [SerializeField] CanvasGroup pressSpaceSignifierCG;
 
     private void OnEnable()
     {
@@ -19,13 +20,29 @@ public class SelectionSignifier : MonoBehaviour
     }
     private void SelectTetris(player player, player player2)
     {
-        if (player2 != player.none) tetrisImage.color = selectedTetrisBGColor;
-        else tetrisImage.color = normalTetrisBGColor;
+        if (player2 != player.none)
+        {
+            tetrisImage.color = selectedTetrisBGColor;
+            pressSpaceSignifierCG.alpha = 1;
+        }
+        else 
+        { 
+            tetrisImage.color = normalTetrisBGColor;
+            pressSpaceSignifierCG.alpha = 0;
+        }
     }
     private void SelectRaccoon(player player, player player2)
     {
-        if (player2 != player.none) raccoonImage.color = selectedRaccoonBGColor;
-        else raccoonImage.color = normalRaccoonBGColor;
+        if (player2 != player.none) 
+        { 
+            raccoonImage.color = selectedRaccoonBGColor;
+            pressSpaceSignifierCG.alpha = 1;
+        }
+        else 
+        { 
+            raccoonImage.color = normalRaccoonBGColor;
+            pressSpaceSignifierCG.alpha = 0;
+        }
 
     }
 }

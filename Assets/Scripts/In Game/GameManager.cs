@@ -19,10 +19,13 @@ public class GameManager : MonoBehaviour
     {
         EventCore.OnJoeDeath += GameOver;
         Tick += StepActiveTetrominoDown;
+        EventCore.OnTetrominoLanded += SpawnTetrominoAtTop;
     }
     private void OnDisable()
     {
         EventCore.OnJoeDeath -= GameOver;
+        Tick -= StepActiveTetrominoDown;
+        EventCore.OnTetrominoLanded -= SpawnTetrominoAtTop;
     }
     private void Update()
     {
@@ -47,7 +50,7 @@ public class GameManager : MonoBehaviour
                 ActiveTetromino.MoveTetrominoToRpc(ActiveTetromino.transform.position + Vector3.down);
             } else
             {
-                SpawnTetrominoAtTop();
+                EventCore.OnTetrominoLanded.Invoke();
             }
              
         }

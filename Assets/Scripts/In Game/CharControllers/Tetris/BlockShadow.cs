@@ -7,10 +7,17 @@ public class BlockShadow : MonoBehaviour
 {
     [SerializeField] Tetromino parentTetromino;
     [SerializeField] List<Block> shadowList = new List<Block>();
+    private void OnEnable()
+    {
+        EventCore.OnTetrominoLanded += DestroyShadows;
+    }
+    private void OnDisable()
+    {
+        EventCore.OnTetrominoLanded -= DestroyShadows;
+    }
     private void Update()
     {
         transform.position = parentTetromino.GetLowestPositionTetrominoCanMoveTo();
-        if (parentTetromino != GameManager.Instance.ActiveTetromino) Destroy(gameObject);
     }
     public void UpdateShadowRotations(Block[] blocks)
     {
@@ -25,6 +32,10 @@ public class BlockShadow : MonoBehaviour
         {
             shadowList[i].InstantiateBlock(data.blockPositions[i]);
         }
+    }
+    public void DestroyShadows()
+    {
+        Destroy(gameObject);
     }
     
 }
