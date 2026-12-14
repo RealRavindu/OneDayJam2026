@@ -16,7 +16,7 @@ public class ScoreManager : MonoBehaviour
         get { return _score; }
         set
         {
-            _score = value * comboMultiplier;
+            _score = value;
             scoreText.text = _score.ToString();
             IncreaseCombo();
         }
@@ -26,12 +26,12 @@ public class ScoreManager : MonoBehaviour
     private Action increaseScoreByHeight, increaseScoreByLandedTetromino;
     [Header("Combo variables")]
     [SerializeField] float comboPersistTime;
-    public float comboMultiplier =0;
+    public float comboMultiplier =1;
     public Action OnComboIncrease;
     private float currentTime;
     private void IncreaseScore(float increment)
     {
-        score += increment;
+        score += increment  * comboMultiplier;
     }
     private void OnEnable()
     {

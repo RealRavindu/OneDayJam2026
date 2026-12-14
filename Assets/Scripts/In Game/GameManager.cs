@@ -14,7 +14,10 @@ public class GameManager : MonoBehaviour
     public float boostValue;
     private float currentTime;
     private static Action Tick;
-
+    private void Start()
+    {
+        Instance = this;
+    }
     private void OnEnable()
     {
         EventCore.OnJoeDeath += GameOver;
@@ -29,7 +32,7 @@ public class GameManager : MonoBehaviour
     }
     private void Update()
     {
-        if (!NetworkManager.Singleton.IsServer) return;
+        if (!NetworkManager.Singleton.IsServer && ActiveTetromino == null) return;
         currentTime += Time.deltaTime;
         if( currentTime > GStepTime)
         {
@@ -52,11 +55,12 @@ public class GameManager : MonoBehaviour
             {
                 EventCore.OnTetrominoLanded.Invoke();
             }
-             
         }
+        Debug.Log("No active tetromino");
     }
     public void SpawnTetrominoAtTop()
     {
+        if(!NetworkManager.Singleton.IsServer)
         Debug.Log("calling to spawn a tetromino");
         TetrominoManager.instance.SpawnRandomTetrominoRpc();
     }

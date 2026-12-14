@@ -26,6 +26,7 @@ public class TetrominoManager : NetworkBehaviour
     private void StartAfterSync()
     {
         Debug.Log("Starting after syncing; [tetromino manager script]");
+        if (!IsServer) return;
         SpawnRandomTetrominoRpc();
     }
     [Rpc(SendTo.Server)]

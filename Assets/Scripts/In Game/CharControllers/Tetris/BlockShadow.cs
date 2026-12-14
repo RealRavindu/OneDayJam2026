@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 public class BlockShadow : MonoBehaviour
 {
     [SerializeField] Tetromino parentTetromino;
-    [SerializeField] List<Block> shadowList = new List<Block>();
+    public List<Block> shadowList = new List<Block>();
     private void OnEnable()
     {
         EventCore.OnTetrominoLanded += DestroyShadows;

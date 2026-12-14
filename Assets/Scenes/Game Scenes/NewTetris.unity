@@ -231,7 +231,7 @@ MonoBehaviour:
   tetrominoLandedScoreIncrement: 1
   joeReachedNewHeightIncrement: 1
   comboPersistTime: 3
-  comboMultiplier: 0
+  comboMultiplier: 1
 --- !u!4 &213466133
 Transform:
   m_ObjectHideFlags: 0
