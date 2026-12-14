@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,7 @@ public class LobbyCodeInputManager : MonoBehaviour
 {
     public Button connectBtn, backBtn;
     public TMP_InputField inputField;
+    [SerializeField] TMP_Text establishingConnectionTextBox;
     private void Start()
     {
         inputField.onValueChanged.AddListener((string value) =>
@@ -25,12 +27,17 @@ public class LobbyCodeInputManager : MonoBehaviour
         connectBtn.onClick.AddListener(() =>
         {
             RelayConnector.Instance.JoinRelay(inputField.text);
+            establishingConnectionTextBox.text = "Attempting Connection...";
         });
 
         backBtn.onClick.AddListener(() =>
         {
             SceneManager.LoadScene(1);
         });
+        EventCore.JoinConnectionFailed = () =>
+        {
+            establishingConnectionTextBox.text = "Connection failed. Re-check your code.";
+        };
     }
-
+    
 }

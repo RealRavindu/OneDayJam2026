@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
     }
     public void DoTick()
     {
+        if (!NetworkManager.Singleton.IsServer) return;
         Tick?.Invoke();
     }
     void StepActiveTetrominoDown()

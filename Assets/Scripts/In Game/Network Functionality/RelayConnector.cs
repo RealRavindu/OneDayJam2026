@@ -64,6 +64,7 @@ public class RelayConnector : MonoBehaviour
         catch (RelayServiceException e)
         {
             Debug.Log(e);
+            EventCore.JoinConnectionFailed.Invoke();
         }
     }
 
