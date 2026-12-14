@@ -599,7 +599,7 @@ GameObject:
   - component: {fileID: 623334700}
   - component: {fileID: 623334699}
   m_Layer: 5
-  m_Name: JoeDaRaccoondied
+  m_Name: GameOverText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1179,7 +1179,7 @@ GameObject:
   - component: {fileID: 858442165}
   - component: {fileID: 858442167}
   m_Layer: 5
-  m_Name: JoeDeadCanvasGroup
+  m_Name: GameOverCG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1650,6 +1650,8 @@ MonoBehaviour:
   ActiveTetromino: {fileID: 0}
   GStepTime: 1.5
   boostValue: 0.3
+  gameOverTextBox: {fileID: 0}
+  gameOverCG: {fileID: 0}
 --- !u!4 &1309330256
 Transform:
   m_ObjectHideFlags: 0

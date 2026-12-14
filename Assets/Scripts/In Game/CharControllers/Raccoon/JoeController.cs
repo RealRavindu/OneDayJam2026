@@ -382,6 +382,7 @@ public class JoeController : NetworkBehaviour
 
     private void MakeJoeDie()
     {
+        EventCore.OnGameOver.Invoke("Joe the Raccoon died!");
         isDead = true;
     }
     

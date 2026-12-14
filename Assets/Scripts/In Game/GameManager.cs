@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Linq;
+using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -14,19 +15,21 @@ public class GameManager : MonoBehaviour
     public float boostValue;
     private float currentTime;
     private static Action Tick;
+    [SerializeField] TMP_Text gameOverTextBox;
+    [SerializeField] CanvasGroup gameOverCG;
     private void Start()
     {
         Instance = this;
     }
     private void OnEnable()
     {
-        EventCore.OnJoeDeath += GameOver;
+        EventCore.OnGameOver += HandleGameOver;
         Tick += StepActiveTetrominoDown;
         EventCore.OnTetrominoLanded += SpawnTetrominoAtTop;
     }
     private void OnDisable()
     {
-        EventCore.OnJoeDeath -= GameOver;
+        EventCore.OnGameOver -= HandleGameOver;
         Tick -= StepActiveTetrominoDown;
         EventCore.OnTetrominoLanded -= SpawnTetrominoAtTop;
     }
@@ -65,8 +68,10 @@ public class GameManager : MonoBehaviour
         Debug.Log("calling to spawn a tetromino");
         TetrominoManager.instance.SpawnRandomTetrominoRpc();
     }
-    private void GameOver()
-    {
+    private void HandleGameOver(string GameOverText)
+    { 
+        gameOverTextBox.text = GameOverText;
+        gameOverCG.alpha = 1;
         StartCoroutine(EndGameRoutine());
     }
     private IEnumerator EndGameRoutine()

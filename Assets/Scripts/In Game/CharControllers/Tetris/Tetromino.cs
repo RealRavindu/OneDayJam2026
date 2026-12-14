@@ -46,7 +46,11 @@ public class Tetromino : NetworkBehaviour
             blocksList[i].InstantiateBlock(data.blockPositions[i]); Debug.Log("Setting up block positions: " + data.blockPositions[i]);
             blockshadow.InstantiateShadows(data);
         }
-        //SetOwnershipRpc();
+        CheckIfSpawnedOnCollider();
+    }
+    private void CheckIfSpawnedOnCollider()
+    {
+        if (!CanTetrominoMoveTo(transform.position)) EventCore.OnGameOver.Invoke("Tetromino can't spawn!");
     }
     [Rpc(SendTo.Everyone)]
     private void HandleClientSpawnedTetrominoRpc()
