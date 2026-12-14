@@ -2,7 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 public class TetrominoController : NetworkBehaviour
 {
-    Tetromino activeTetromino => GameManager.instance.ActiveTetromino;
+    Tetromino activeTetromino => GameManager.Instance.ActiveTetromino;
     
     [SerializeField] KeyCode leftKey, rightKey, clockWiseKey, slamKey; //not currently used
     [SerializeField] float inputBuffer, horizontalAfterBufferTime, verticalAfterBufferTime;

@@ -10,7 +10,7 @@ public class BlockShadow : MonoBehaviour
     private void Update()
     {
         transform.position = parentTetromino.GetLowestPositionTetrominoCanMoveTo();
-        if (parentTetromino != GameManager.instance.ActiveTetromino) Destroy(gameObject);
+        if (parentTetromino != GameManager.Instance.ActiveTetromino) Destroy(gameObject);
     }
     public void UpdateShadowRotations(Block[] blocks)
     {

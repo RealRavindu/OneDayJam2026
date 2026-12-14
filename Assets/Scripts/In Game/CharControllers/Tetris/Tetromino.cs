@@ -23,7 +23,7 @@ public class Tetromino : NetworkBehaviour
     public Dictionary<int, List<Vector2Int>> testSequence;
     private void Start()
     {
-        GameManager.instance.ActiveTetromino = this;
+        GameManager.Instance.ActiveTetromino = this;
         foreach (TetrominoData dataBlock in TetrominoManager.instance.Tetrominos)
         {
             if(dataBlock.shape == ActiveTetrominoDataHolder.shape.Value)
@@ -116,7 +116,7 @@ public class Tetromino : NetworkBehaviour
     {
         Debug.Log($"slamming {GetLowestPositionTetrominoCanMoveTo()}");
         MoveTetrominoToRpc(GetLowestPositionTetrominoCanMoveTo());
-        GameManager.instance.Tick(); //force a tick after slamming
+        GameManager.Instance.DoTick(); //force a tick after slamming
     }
 
     public bool IsThereColliderAtPosition(Vector2 targPosition)

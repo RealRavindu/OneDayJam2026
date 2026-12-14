@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Linq;
 using Unity.Netcode;
@@ -7,20 +8,21 @@ using UnityEngine.SceneManagement;
 //This class steps active Tetrominos down.
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance;
+    public static GameManager Instance;
     public Tetromino ActiveTetromino;
     public float GStepTime;
     public float boostValue;
     private float currentTime;
+    private static Action Tick;
 
     private void OnEnable()
     {
-        instance = this;
-        EventCore.OnJoeDeath += HandleJoeDeath;
+        EventCore.OnJoeDeath += GameOver;
+        Tick += StepActiveTetrominoDown;
     }
     private void OnDisable()
     {
-        EventCore.OnJoeDeath -= HandleJoeDeath;
+        EventCore.OnJoeDeath -= GameOver;
     }
     private void Update()
     {
@@ -28,13 +30,13 @@ public class GameManager : MonoBehaviour
         currentTime += Time.deltaTime;
         if( currentTime > GStepTime)
         {
-            Tick();
+            DoTick();
+            currentTime = 0;
         }
     }
-    public void Tick()
+    public void DoTick()
     {
-        StepActiveTetrominoDown();
-        currentTime = 0;
+        Tick?.Invoke();
     }
     void StepActiveTetrominoDown()
     {
@@ -55,11 +57,11 @@ public class GameManager : MonoBehaviour
         Debug.Log("calling to spawn a tetromino");
         TetrominoManager.instance.SpawnRandomTetrominoRpc();
     }
-    private void HandleJoeDeath()
+    private void GameOver()
     {
-        StartCoroutine(JoeDyingRoutine());
+        StartCoroutine(EndGameRoutine());
     }
-    private IEnumerator JoeDyingRoutine()
+    private IEnumerator EndGameRoutine()
     {
         
         yield return new WaitForSeconds(3);
