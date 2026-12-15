@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     private static Action Tick;
     [SerializeField] TMP_Text gameOverTextBox;
     [SerializeField] CanvasGroup gameOverCG;
+    public Action OnExitingGameScene;
     private void Start()
     {
         Instance = this;
@@ -24,6 +25,7 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         EventCore.OnGameOver += HandleGameOver;
+        OnExitingGameScene += DespawnAllNetworkSpawnedObjects;
         Tick += StepActiveTetrominoDown;
         EventCore.OnTetrominoLanded += SpawnTetrominoAtTop;
     }
@@ -45,7 +47,6 @@ public class GameManager : MonoBehaviour
     }
     public void DoTick()
     {
-        if (!NetworkManager.Singleton.IsServer) return;
         Tick?.Invoke();
     }
     void StepActiveTetrominoDown()

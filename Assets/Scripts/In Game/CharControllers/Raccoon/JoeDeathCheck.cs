@@ -36,6 +36,7 @@ public class JoeDeathCheck : MonoBehaviour
         suffocationTimer.enabled = false;
         deathParticleSystem.loop = false;
         deathParticleSystem.Play();
+        EventCore.OnGameOver("Joe the Raccon has died!");
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

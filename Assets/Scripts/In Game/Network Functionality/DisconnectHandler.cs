@@ -11,6 +11,7 @@ public class DisconnectHandler : MonoBehaviour
     {
         if (clientID == 0) Debug.Log("Host disconnected");
         else Debug.Log("Client disconnected");
+        GameManager.Instance.OnExitingGameScene?.Invoke();
         NetworkManager.Singleton?.SceneManager.LoadScene("MainMenuScene", UnityEngine.SceneManagement.LoadSceneMode.Single);
     }
 }
